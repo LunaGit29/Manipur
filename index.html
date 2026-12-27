@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manipur - Wikipedia</title>
+<style>
+:root{
+  --link:#3366cc; --link-visited:#795cb2; --link-red:#d73333;
+  --border:#a2a9b1; --border-subtle:#c8ccd1; --bg-subtle:#f8f9fa; --bg-page:#ffffff;
+  --text:#202122; --text-muted:#54595d;
+  --font-sans:"Helvetica Neue",Helvetica,"Liberation Sans",Arial,sans-serif;
+  --font-serif:"Linux Libertine",Georgia,"Times New Roman",serif;
+  --header-h:50px;
+}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{
+  margin:0; background:var(--bg-page); color:var(--text);
+  font-family:var(--font-sans); font-size:.875rem; line-height:1.6;
+}
+a{color:var(--link); text-decoration:none}
+a:hover{text-decoration:underline}
+a:visited{color:var(--link-visited)}
+a.redlink{color:var(--link-red)}
+
+/* ---------- Header ---------- */
+.mw-header{
+  position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:8px;
+  height:var(--header-h); padding:0 12px; background:var(--bg-page);
+  border-bottom:1px solid var(--border-subtle);
+}
+.mw-header__button{
+  display:flex; align-items:center; justify-content:center; width:36px; height:36px;
+  border:0; background:none; border-radius:2px; cursor:pointer; color:var(--text);
+}
+.mw-header__button:hover{background:var(--bg-subtle)}
+.mw-logo{display:flex; align-items:center; gap:8px; padding:0 6px; flex:none}
+.mw-logo__mark{
+  width:36px; height:36px; border-radius:50%; background:#f8f9fa; border:1px solid var(--border-subtle);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-serif); font-size:1.35rem; color:#202122; line-height:1;
+}
+.mw-logo__wordmark{
+  font-family:var(--font-serif); font-size:1.05rem; letter-spacing:.06em;
+  text-transform:uppercase; color:#202122; text-decoration:none;
+}
+.mw-search{position:relative; flex:1 1 420px; max-width:560px}
+.mw-search input{
+  width:100%; height:36px; padding:0 12px 0 36px; font:inherit; color:var(--text);
+  background:var(--bg-subtle); border:1px solid var(--border); border-radius:2px;
+}
+.mw-search input::placeholder{color:var(--text-muted)}
+.mw-search__icon{position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--text-muted)}
+.mw-header__spacer{flex:1 1 auto}
+.mw-header__link{
+  padding:6px 10px; font-size:.8125rem; color:var(--link); white-space:nowrap;
+}
+
+/* ---------- Layout ---------- */
+.mw-body{display:flex; align-items:flex-start; min-height:calc(100vh - var(--header-h))}
+
+/* Left sidebar */
+.mw-sidebar{
+  width:200px; flex:none; padding:16px 8px 24px; font-size:.8125rem;
+  position:sticky; top:var(--header-h); max-height:calc(100vh - var(--header-h)); overflow-y:auto;
+}
+.mw-sidebar__group{margin-bottom:16px}
+.mw-sidebar__heading{
+  margin:0 0 6px; padding:0 8px; font-size:.75rem; font-weight:700; color:var(--text-muted);
+  letter-spacing:.02em;
+}
+.mw-sidebar a{display:block; padding:4px 8px; border-radius:2px; color:var(--link)}
+.mw-sidebar a:hover{background:var(--bg-subtle); text-decoration:none}
+
+/* Main column */
+.mw-main{flex:1 1 auto; min-width:0; padding:0 24px 40px}
+
+/* Article title row */
+.mw-tabs{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; border-bottom:1px solid var(--border-subtle); margin-top:12px}
+.mw-tabs__group{display:flex; gap:2px}
+.mw-tab{
+  padding:6px 10px; font-size:.8125rem; color:var(--link); border-bottom:2px solid transparent;
+  margin-bottom:-1px;
+}
+.mw-tab--active{color:var(--text); border-bottom-color:#202122; font-weight:600}
+.mw-tab:hover{text-decoration:none; background:var(--bg-subtle)}
+
+.mw-title{
+  margin:16px 0 4px; font-family:var(--font-serif); font-size:1.9rem; font-weight:400; line-height:1.25;
+}
+.mw-title__subtitle{color:var(--text-muted); font-size:.95rem; margin:0 0 12px}
+.mw-siteSub{font-size:.8125rem; color:var(--text-muted); margin:0 0 16px}
+
+/* Article body */
+.mw-content{max-width:960px; font-size:.875rem; line-height:1.65}
+.mw-content p{margin:0 0 .9em}
+.mw-content h2{
+  font-family:var(--font-serif); font-size:1.5rem; font-weight:400; line-height:1.3;
+  margin:1.6em 0 .5em; padding-bottom:.2em; border-bottom:1px solid var(--border-subtle);
+}
+.mw-content h3{font-size:1.2rem; font-weight:600; margin:1.3em 0 .4em}
+.mw-content h4{font-size:1.05rem; font-weight:600; margin:1.2em 0 .4em}
+.mw-content ul{padding-left:1.6em; margin:0 0 .9em}
+.mw-content li{margin-bottom:.25em}
+.mw-content .hatnote, .mw-content .note{
+  font-size:.8125rem; color:var(--text-muted); font-style:italic; margin:.4em 0 .8em;
+}
+
+/* ---------- Infobox ---------- */
+.infobox{
+  float:right; clear:right; width:22em; max-width:100%; margin:0 0 1.2em 1.6em;
+  border:1px solid var(--border); background:var(--bg-subtle); font-size:.8125rem; line-height:1.5;
+  border-collapse:collapse;
+}
+.infobox caption{
+  padding:.6em .5em; font-family:var(--font-serif); font-size:1.25rem; background:#eaecf0;
+  border-bottom:1px solid var(--border);
+}
+.infobox th, .infobox td{padding:.35em .6em; vertical-align:top; text-align:left}
+.infobox th{width:38%; font-weight:700}
+.infobox .ib-header{
+  text-align:center; font-weight:700; background:#eaecf0; border-top:1px solid var(--border);
+}
+.infobox .ib-image{text-align:center; padding:.5em}
+.infobox img{max-width:100%; height:auto}
+.thumb-placeholder{
+  display:flex; align-items:center; justify-content:center; aspect-ratio:16/10;
+  border:1px dashed var(--border); background:#eaecf0; color:var(--text-muted);
+  font-size:.75rem; text-align:center; padding:.5em;
+}
+.infobox .ib-caption{text-align:center; font-size:.75rem; color:var(--text-muted); padding:.2em .6em .6em}
+
+/* ---------- Table of contents ---------- */
+.toc{
+  display:inline-block; min-width:260px; margin:0 0 1.2em; padding:.7em 1.2em .7em .9em;
+  border:1px solid var(--border); background:var(--bg-subtle); font-size:.8125rem;
+}
+.toc__title{font-weight:700; text-align:center; margin-bottom:.4em}
+.toc ol{list-style:none; margin:0; padding:0}
+.toc ol ol{padding-left:1.2em}
+.toc li{margin:.2em 0}
+.toc .tocnumber{color:var(--text-muted); margin-right:.4em}
+
+/* ---------- Figures & tables ---------- */
+figure{margin:1em 0 1.2em}
+figure.thumb{float:right; clear:right; width:260px; margin:.4em 0 1em 1.6em; font-size:.8125rem}
+figure.thumb .thumbcaption{color:var(--text-muted); font-size:.75rem; padding-top:.3em; line-height:1.45}
+.wikitable{
+  border-collapse:collapse; font-size:.8125rem; margin:1em 0;
+  border:1px solid var(--border); background:var(--bg-subtle);
+}
+.wikitable th, .wikitable td{border:1px solid var(--border); padding:.35em .7em; text-align:left}
+.wikitable th{background:#eaecf0; font-weight:700; text-align:center}
+.wikitable td.num{text-align:right; font-variant-numeric:tabular-nums}
+.wikitable caption{font-weight:700; padding-bottom:.4em}
+
+/* ---------- Attribution banner & footer ---------- */
+.attribution{
+  margin:0 0 1.4em; padding:.7em 1em; border:1px solid var(--border-subtle);
+  border-left:4px solid var(--link); background:var(--bg-subtle); font-size:.8125rem;
+}
+.mw-footer{
+  border-top:1px solid var(--border-subtle); margin-top:24px; padding:16px 24px 32px;
+  font-size:.75rem; color:var(--text-muted);
+}
+.mw-footer p{margin:.4em 0}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .mw-sidebar{display:none}
+  .mw-main{padding:0 16px 32px}
+}
+@media (max-width:640px){
+  .infobox, figure.thumb{float:none; width:100%; margin:1em 0}
+  .infobox{border-width:1px}
+  .mw-search{display:none}
+  .mw-title{font-size:1.55rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="mw-header">
+  <button class="mw-header__button" aria-label="Main menu">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <rect x="2" y="4" width="16" height="2" rx="1"/><rect x="2" y="9" width="16" height="2" rx="1"/><rect x="2" y="14" width="16" height="2" rx="1"/>
+    </svg>
+  </button>
+
+  <a class="mw-logo" href="#" aria-label="Wikipedia">
+    <span class="mw-logo__mark" aria-hidden="true">W</span>
+    <span class="mw-logo__wordmark">Wikipedia</span>
+  </a>
+
+  <div class="mw-search">
+    <span class="mw-search__icon" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+        <path d="M8 2a6 6 0 104.47 10.03l4.25 4.25 1.41-1.41-4.25-4.25A6 6 0 008 2zm0 2a4 4 0 110 8 4 4 0 010-8z"/>
+      </svg>
+    </span>
+    <input type="search" placeholder="Search Wikipedia" aria-label="Search Wikipedia">
+  </div>
+
+  <span class="mw-header__spacer"></span>
+  <a class="mw-header__link" href="#">Donate</a>
+  <a class="mw-header__link" href="#">Create account</a>
+  <a class="mw-header__link" href="#">Log in</a>
+</header>
+
+<div class="mw-body">
+
+  <!-- ============ SIDEBAR ============ -->
+  <nav class="mw-sidebar" aria-label="Site">
+    <div class="mw-sidebar__group">
+      <div class="mw-sidebar__heading">Navigation</div>
+      <a href="#">Main page</a>
+      <a href="#toc">Contents</a>
+      <a href="#">Current events</a>
+      <a href="#">Random article</a>
+      <a href="#">About Wikipedia</a>
+      <a href="#">Contact us</a>
+    </div>
+    <div class="mw-sidebar__group">
+      <div class="mw-sidebar__heading">Tools</div>
+      <a href="#">What links here</a>
+      <a href="#">Related changes</a>
+      <a href="#">Upload file</a>
+      <a href="#">Permanent link</a>
+      <a href="#">Page information</a>
+      <a href="#">Cite this page</a>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN ============ -->
+  <main class="mw-main">
+
+    <div class="mw-tabs">
+      <div class="mw-tabs__group">
+        <a class="mw-tab" href="#">Main page</a>
+        <a class="mw-tab mw-tab--active" href="#">Contents</a>
+        <a class="mw-tab" href="#">Current events</a>
+      </div>
+      <div class="mw-tabs__group">
+        <a class="mw-tab" href="#">Read</a>
+        <a class="mw-tab" href="#">Edit</a>
+        <a class="mw-tab" href="#">View history</a>
+      </div>
+    </div>
+
+    <h1 class="mw-title">Manipur</h1>
+    <div class="mw-title__subtitle">State in northeastern India</div>
+    <div class="mw-siteSub">From Wikipedia, the free encyclopedia</div>
+
+    <!-- Attribution banner (required by CC BY-SA 4.0) -->
+    <div class="attribution">
+      <strong>This is a static copy.</strong> Text is adapted from the Wikipedia article
+      “<a href="https://en.wikipedia.org/wiki/Manipur">Manipur</a>” (retrieved 27 December 2026),
+      available under the
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0
+      International License</a>. For the live, editable original, see
+      <a href="https://en.wikipedia.org/wiki/Manipur">en.wikipedia.org/wiki/Manipur</a>.
+    </div>
+
+    <div class="mw-content">
+
+      <!-- ---------- INFOBOX ---------- -->
+      <table class="infobox">
+        <caption>Manipur</caption>
+        <tr>
+          <td class="ib-image" colspan="2">
+            <div class="thumb-placeholder">Add state emblem / banner image<br>(see README)</div>
+          </td>
+        </tr>
+        <tr class="ib-header"><td colspan="2">State</td></tr>
+        <tr><th>Country</th><td>India</td></tr>
+        <tr><th>Region</th><td>Northeast India</td></tr>
+        <tr><th>Previously</th><td>Manipur Kingdom</td></tr>
+        <tr><th>Admission to union</th><td>15 October 1949</td></tr>
+        <tr><th>As union territory</th><td>1 November 1956</td></tr>
+        <tr><th>As state</th><td>21 January 1972</td></tr>
+        <tr><th>Capital and largest city</th><td>Imphal</td></tr>
+        <tr><th>Districts</th><td>16</td></tr>
+        <tr class="ib-header"><td colspan="2">Government</td></tr>
+        <tr><th>• Body</th><td>Government of Manipur</td></tr>
+        <tr><th>• Governor</th><td>Ajay Kumar Bhalla</td></tr>
+        <tr><th>• Chief Minister</th><td>Y. Khemchand Singh (BJP)</td></tr>
+        <tr><th>• Deputy Chief Ministers</th><td>Nemcha Kipgen (BJP)<br>Losii Dikho (NPF)</td></tr>
+        <tr class="ib-header"><td colspan="2">Area</td></tr>
+        <tr><th>• Total</th><td>22,327 km<sup>2</sup> (8,621 sq mi)</td></tr>
+        <tr><th>• Rank</th><td>23rd</td></tr>
+        <tr><th>Highest elevation</th><td>2,994 m (9,823 ft)<br>(Mount Tempü)</td></tr>
+        <tr><th>Lowest elevation</th><td>140 m (460 ft)<br>(Barak River)</td></tr>
+        <tr class="ib-header"><td colspan="2">Population (2011)</td></tr>
+        <tr><th>• Total</th><td>2,855,794</td></tr>
+        <tr><th>• Rank</th><td>23rd</td></tr>
+        <tr><th>• Density</th><td>130/km<sup>2</sup> (340/sq mi)</td></tr>
+        <tr><th>• Urban</th><td>30.21%</td></tr>
+        <tr><th>• Rural</th><td>69.79%</td></tr>
+        <tr class="ib-header"><td colspan="2">Languages</td></tr>
+        <tr><th>• Official</th><td>Meitei (Manipuri)</td></tr>
+        <tr><th>• Official script</th><td>Meitei script</td></tr>
+      </table>
+
+      <!-- ---------- LEAD ---------- -->
+      <p>
+        <strong>Manipur</strong> (<span class="IPA">/ˌmænɪˈpʊər/</span>, IPA: [məɳiˈpʊɾ]) is a state in
+        northeastern India, with Imphal as its capital city. It borders the Indian states of Assam to the
+        west, Mizoram to the south, and Nagaland to the north and shares the international border with
+        Myanmar, specifically the Sagaing Region to the east and Chin State to the southeast. Covering an
+        area of 22,330 square kilometres (8,621 sq mi), the state consists mostly of hilly terrain with the
+        1,813-square-kilometre (700 sq mi) Imphal Valley inhabited by the Meitei (Manipuri) community,
+        historically a kingdom. Surrounding hills are home to Naga and Kuki-Zo communities, who speak
+        Tibeto-Burman languages. The official language and lingua franca, Meitei (Manipuri), also belongs
+        to the Tibeto-Burman family.
+      </p>
+
+      <!-- ---------- TOC ---------- -->
+      <div class="toc" id="toc">
+        <div class="toc__title">Contents</div>
+        <ol>
+          <li><a href="#History"><span class="tocnumber">1</span>History</a>
+            <ol>
+              <li><a href="#Antiquity"><span class="tocnumber">1.1</span>Antiquity</a></li>
+              <li><a href="#Post-independence"><span class="tocnumber">1.2</span>Post-independence</a></li>
+            </ol>
+          </li>
+          <li><a href="#Geography"><span class="tocnumber">2</span>Geography</a>
+            <ol>
+              <li><a href="#Imphal"><span class="tocnumber">2.1</span>Imphal (capital)</a></li>
+              <li><a href="#Lakes"><span class="tocnumber">2.2</span>Lakes and islands</a></li>
+            </ol>
+          </li>
+          <li><a href="#Demographics"><span class="tocnumber">3</span>Demographics</a>
+            <ol>
+              <li><a href="#Population"><span class="tocnumber">3.1</span>Population</a></li>
+            </ol>
+          </li>
+          <li><a href="#Transportation"><span class="tocnumber">4</span>Transportation</a>
+            <ol>
+              <li><a href="#Air"><span class="tocnumber">4.1</span>Air</a></li>
+              <li><a href="#Roadways"><span class="tocnumber">4.2</span>Roadways</a></li>
+              <li><a href="#Rail"><span class="tocnumber">4.3</span>Rail</a></li>
+            </ol>
+          </li>
+          <li><a href="#Administrative_divisions"><span class="tocnumber">5</span>Administrative divisions</a>
+            <ol>
+              <li><a href="#Districts"><span class="tocnumber">5.1</span>Districts</a></li>
+            </ol>
+          </li>
+          <li><a href="#See_also"><span class="tocnumber">6</span>See also</a></li>
+        </ol>
+      </div>
+
+      <!-- ---------- HISTORY ---------- -->
+      <h2 id="History">History</h2>
+
+      <h3 id="Antiquity">Antiquity</h3>
+      <p>
+        The history of Manipur Meiteis is chronicled in Puyas or Puwaris (stories about the forefathers),
+        namely, the Ninghthou Kangbalon, Cheitharol Kumbaba, Ningthourol Lambuba, Poireiton Khunthokpa,
+        Panthoibi Khongkul, and so forth in the Meitei script, which is comparable to the Thai script.
+        The historical accounts presented here were recordings from the eyes and the judgment of Meitei
+        kings and Maichou (Meitei scholars).
+      </p>
+
+      <h3 id="Post-independence">Post-independence</h3>
+      <p>
+        As a centrally-administered province, Manipur was governed by a Chief Commissioner, as per the
+        Constitution of India. An advisory council with nominated members was provided to advise the
+        Chief Commissioner. In 1956, the status changed to a union territory, with a Lieutenant Governor
+        advised by a territorial council with mostly elected members. In 1963, Manipur was provided a
+        legislative assembly and a council of ministers headed by a chief minister. It was made a
+        fully-fledged state in 1972 under the North-Eastern Areas (Reorganisation) Act, 1971.
+      </p>
+
+      <!-- ---------- GEOGRAPHY ---------- -->
+      <h2 id="Geography">Geography</h2>
+
+      <h3 id="Imphal">Imphal (capital)</h3>
+      <p>
+        The city is inhabited by the Meitei people and other communities. The city contains the Tulihal
+        Airport. The district is divided into East and West. The Khuman Lampak Sports Complex was built
+        for the 1997 National Games. The stadium is used as a sports venue. It also contains a cyclists'
+        velodrome. Most of the imported goods are sold at Paona Bazaar, Gambhir Singh Shopping Complex
+        and Leima Plaza. Kangla Fort, Marjing Polo Statue, Sanamahi Kiyong, Ima Market, Samban-Lei
+        Sekpil, Shree Govindajee Temple, Andro village, and Manipur State Museum are in the city.
+      </p>
+
+      <h3 id="Lakes">Lakes and islands</h3>
+      <p class="note">Section content not included in this static copy.</p>
+
+      <!-- ---------- DEMOGRAPHICS ---------- -->
+      <h2 id="Demographics">Demographics</h2>
+
+      <h3 id="Population">Population</h3>
+      <table class="wikitable">
+        <caption>Historical population</caption>
+        <thead>
+          <tr><th>Year</th><th>Pop.</th><th>±%</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1901</td><td class="num">284,465</td><td class="num">—</td></tr>
+          <tr><td>1911</td><td class="num">346,222</td><td class="num">+21.7%</td></tr>
+          <tr><td>1921</td><td class="num">384,016</td><td class="num">+10.9%</td></tr>
+          <tr><td>1931</td><td class="num">445,606</td><td class="num">+16.0%</td></tr>
+          <tr><td>1941</td><td class="num">512,069</td><td class="num">+14.9%</td></tr>
+          <tr><td>1951</td><td class="num">577,635</td><td class="num">+12.8%</td></tr>
+          <tr><td>1961</td><td class="num">780,037</td><td class="num">+35.0%</td></tr>
+          <tr><td>1971</td><td class="num">1,072,753</td><td class="num">+37.5%</td></tr>
+          <tr><td>1981</td><td class="num">1,420,953</td><td class="num">+32.5%</td></tr>
+          <tr><td>1991</td><td class="num">1,837,149</td><td class="num">+29.3%</td></tr>
+          <tr><td>2001</td><td class="num">2,293,896</td><td class="num">+24.9%</td></tr>
+          <tr><td>2011</td><td class="num">2,855,794</td><td class="num">+24.5%</td></tr>
+          <tr><td colspan="3"><em>Source: Census of India</em></td></tr>
+        </tbody>
+      </table>
+
+      <table class="wikitable">
+        <caption>Demographics of Manipur (2011)</caption>
+        <tbody>
+          <tr><th>Total population</th><td class="num">2,855,794</td></tr>
+          <tr><th>Male population</th><td class="num">1,438,586</td></tr>
+          <tr><th>Female population</th><td class="num">1,417,208</td></tr>
+          <tr><th>Rural population</th><td class="num">1,736,236</td></tr>
+          <tr><th>Urban population</th><td class="num">834,154</td></tr>
+          <tr><th>Child sex ratio</th><td>936 female to 1000 male</td></tr>
+          <tr><th>Density (per km²)</th><td class="num">115</td></tr>
+          <tr><th>Literacy</th><td>1,768,181 (85.4%)</td></tr>
+          <tr><th>Towns</th><td class="num">33</td></tr>
+        </tbody>
+      </table>
+
+      <!-- ---------- TRANSPORTATION ---------- -->
+      <h2 id="Transportation">Transportation</h2>
+      <p>
+        Manipur serves as the passing point of the India–Myanmar–Thailand Trilateral Highway, having the
+        Imphal–Mandalay–Bangkok route with a distance of 1,813 km (1,127 miles) to improve the
+        ASEAN–India Free Trade Area.
+      </p>
+
+      <h3 id="Air">Air</h3>
+      <p>
+        Bir Tikendrajit International Airport is situated in the capital Imphal, which connects direct
+        flights from Imphal to Kolkata, Guwahati, New Delhi, Bangalore and Agartala.
+      </p>
+
+      <h3 id="Roadways">Roadways</h3>
+      <p>Manipur is connected to all its neighbouring states with National Highways.</p>
+
+      <h3 id="Rail">Rail</h3>
+      <p>
+        Manipur has one operational railway station, Jiribam. Imphal railway station is an
+        under-construction railway station in Imphal, the capital of Manipur.
+      </p>
+
+      <!-- ---------- ADMINISTRATIVE DIVISIONS ---------- -->
+      <h2 id="Administrative_divisions">Administrative divisions</h2>
+
+      <h3 id="Districts">Districts</h3>
+      <p class="note">Section content not included in this static copy.</p>
+
+      <!-- ---------- SEE ALSO ---------- -->
+      <h2 id="See_also">See also</h2>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Manipur_Kingdom">Manipur Kingdom</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Meitei_language">Meitei language</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Imphal">Imphal</a></li>
+      </ul>
+
+    </div><!-- /.mw-content -->
+  </main>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="mw-footer">
+  <p>This page was last edited on 27 December 2026 (static copy).</p>
+  <p>
+    Text is available under the
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike License 4.0</a>;
+    additional terms may apply. Source: <a href="https://en.wikipedia.org/wiki/Manipur">Wikipedia — Manipur</a>.
+  </p>
+  <p>
+    This site is not affiliated with or endorsed by the Wikimedia Foundation. “Wikipedia” is a trademark of
+    the Wikimedia Foundation.
+  </p>
+</footer>
+
+</body>
+</html>
