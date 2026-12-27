@@ -1,2 +1,2 @@
-# trialpage
+# Manipur
 A trial html project
